@@ -1,0 +1,6 @@
+{/home/raiper34/Projekty/simple-tree-utils
+    "ignoreCommitPattern": "(test\\()|(release\\()|(chore\\()",
+    "commitLimit": false,
+    "hideCredit": true,
+    "startingVersion": "1.0.0"
+}
