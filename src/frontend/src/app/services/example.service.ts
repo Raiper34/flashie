@@ -10,12 +10,17 @@ import {Socket} from "ngx-socket-io";
 import {Observable, tap} from "rxjs";
 import {HttpClient} from "@angular/common/http";
 
-interface Example {
-  id: number;
-  name: string;
+export interface Example {
+  id: string;
+  title: string;
+  developer: string;
+  publisher: string;
+  language: string;
+  tagsStr: string;
+  originalDescription: string;
 }
-interface ExampleUI {
-  id: number;
+export interface ExampleUI {
+  id: string;
   opened: boolean;
 }
 const STORE_NAME = 'example';
@@ -42,7 +47,7 @@ export class ExampleService {
     UIEntities: this.store.pipe(selectEntities({ ref: UIEntitiesRef })),
   }).pipe(unionEntities());
 
-  getById(id: number): Observable<Example | undefined> {
+  getById(id: string): Observable<Example | undefined> {
     return this.store.pipe(selectEntityByPredicate(item => item.id === id));
   }
 
@@ -63,7 +68,7 @@ export class ExampleService {
 
   private initWsConnection(): void {
     this.socket.on(WsOperation.Update, (track: Example) => this.store.update(upsertEntities(track)));
-    this.socket.on(WsOperation.Delete, ({id}: {id: number}) => this.store.update(deleteEntities(id)));
+    this.socket.on(WsOperation.Delete, ({id}: {id: string}) => this.store.update(deleteEntities(id)));
     this.socket.on(WsOperation.New, (example: Example) => this.store.update(upsertEntities([example])));
   }
 }

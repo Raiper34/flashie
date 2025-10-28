@@ -1,0 +1,13 @@
+.my-pagination ::ng-deep .ngx-pagination {
+  a {
+    color: var(--bulma-title-color);
+  }
+
+  a:hover {
+    background: #DB0634;
+  }
+
+  .current {
+    background: #DB0634;
+  }
+}

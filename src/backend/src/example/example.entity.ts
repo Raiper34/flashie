@@ -1,10 +1,27 @@
-import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
+import {Entity, Column, PrimaryColumn} from 'typeorm';
 
-@Entity()
+@Entity({
+    name: 'game'
+})
 export class ExampleEntity {
-    @PrimaryGeneratedColumn()
+    @PrimaryColumn()
     id: number;
 
-    @Column({ nullable: true })
-    name?: string;
+    @Column()
+    title: string;
+
+    @Column()
+    developer: string;
+
+    @Column()
+    publisher: string;
+
+    @Column()
+    language: string;
+
+    @Column()
+    tagsStr: string;
+
+    @Column()
+    originalDescription: string;
 }

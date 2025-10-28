@@ -23,7 +23,7 @@ import {ExampleEntity} from "./example/example.entity";
             configService.get<string>(EnvironmentEnum.DB_PATH)!,
         ),
         entities: [ExampleEntity],
-        synchronize: true,
+        synchronize: false,
       }),
       inject: [ConfigService],
     }),
